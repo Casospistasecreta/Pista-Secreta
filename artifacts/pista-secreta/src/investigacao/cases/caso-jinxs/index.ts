@@ -1,4 +1,5 @@
 import type { CaseData } from "../../types";
+import { localizeJinxs } from "./translations";
 import { asset, VILA } from "./helpers";
 import { messages } from "./messages";
 import { social } from "./social";
@@ -19,8 +20,9 @@ import { finalAnswer } from "./final-answer";
  * Valores que o roteiro não traz (fáceis de trocar): senha do aparelho "0922" (22/09), operadora, bateria, hora congelada.
  * O celular está congelado em 23 SET 19:24, depois da última mensagem recebida (Margarida, 19h00).
  */
-export const casoJinxs: CaseData = {
+const casoJinxsSource: CaseData = {
   slug: "caso-jinxs",
+  messagesWallpaperSrc: asset("messages-wallpaper.jpg"),
   title: "Dispositivo de Mata",
   subtitle: `${VILA} · Clube das Jinxs`,
   victim: { name: "Mata", age: 28, city: VILA, avatarSeed: "mata", avatarSrc: asset("avatar-mata.webp") },
@@ -59,3 +61,5 @@ export const casoJinxs: CaseData = {
   notes,
   finalAnswer,
 };
+
+export const casoJinxs: CaseData = localizeJinxs(casoJinxsSource);

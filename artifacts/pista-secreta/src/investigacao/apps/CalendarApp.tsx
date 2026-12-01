@@ -5,6 +5,7 @@ import { AppShell } from "../components/AppShell";
 import { EvidenceToggle } from "../components/EvidenceToggle";
 import type { CalendarData, CalendarEvent } from "../types";
 import { useT } from "@/i18n/LanguageProvider";
+import type { ResolvedLocalized } from "@/i18n/types";
 
 const ACCENT = "#ff7a7a";
 const WEEK_KEYS = [
@@ -17,14 +18,17 @@ const WEEK_KEYS = [
   "calendar.weekday.sat",
 ] as const;
 
-const colorOf = (calendar: CalendarData, id: string) => (
+type ResolvedCalendarData = ResolvedLocalized<CalendarData>;
+type ResolvedCalendarEvent = ResolvedLocalized<CalendarEvent>;
+
+const colorOf = (calendar: ResolvedCalendarData, id: string) => (
   calendar.calendars.find((entry) => entry.id === id)?.color ?? ACCENT
 );
-const nameOf = (calendar: CalendarData, id: string, fallback: string) => (
+const nameOf = (calendar: ResolvedCalendarData, id: string, fallback: string) => (
   calendar.calendars.find((entry) => entry.id === id)?.name ?? fallback
 );
 
-function EventRow({ event, calendar }: { event: CalendarEvent; calendar: CalendarData }) {
+function EventRow({ event, calendar }: { event: ResolvedCalendarEvent; calendar: ResolvedCalendarData }) {
   const { open } = useDevice();
   return (
     <button

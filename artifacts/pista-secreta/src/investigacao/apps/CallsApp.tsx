@@ -6,6 +6,7 @@ import { Avatar } from "../components/Media";
 import { EvidenceToggle } from "../components/EvidenceToggle";
 import type { CallEntry, Voicemail } from "../types";
 import { useT } from "@/i18n/LanguageProvider";
+import type { ResolvedLocalized } from "@/i18n/types";
 
 const ACCENT = "#9be7a6";
 
@@ -16,7 +17,7 @@ function usePerson(personId?: string, name = "") {
   return { seed: person?.avatarSeed ?? name, src: person?.avatarSrc };
 }
 
-function CallRow({ call }: { call: CallEntry }) {
+function CallRow({ call }: { call: ResolvedLocalized<CallEntry> }) {
   const { seed, src } = usePerson(call.personId, call.name);
   const t = useT();
   const Icon = call.kind === "missed" ? PhoneMissed : call.kind === "outgoing" ? PhoneOutgoing : PhoneIncoming;

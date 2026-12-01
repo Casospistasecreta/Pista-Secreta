@@ -1,4 +1,5 @@
 import type { Note } from "../../types";
+import { L } from "../localized";
 import { CLUBE, riscar } from "./helpers";
 
 /*
@@ -54,7 +55,11 @@ export const notes: Note[] = [
   },
   {
     id: "n-cerimonia", title: "Lista da cerimônia — 22 SET", at: "21 SET", preview: "05h30 Colher a Rosa de Coroação",
-    body: [`05h30 Colher a Rosa de Coroação ${riscar("Aurora")} eu (trocado em 21 SET)\n05h15 Comer a caixinha da Rainha (ordem real)\n06h30 Portal Sul, entregar a cópia assinada a C.\n10h Ensaio das ilusões (Éris)\n14h Prova do vestido da Rory\n16h Montar o palco\n20h Coroação, discurso “Para ler no palco”\nPedir à Sibila que sente na primeira fila\nLevar o anel`],
+    body: [L(
+      `05h30 Colher a Rosa de Coroação ${riscar("Aurora")} eu (trocado em 21 SET)\n05h15 Comer a caixinha da Rainha (ordem real)\n06h30 Portal Sul, entregar a cópia assinada a C.\n10h Ensaio das ilusões (Éris)\n14h Prova do vestido da Rory\n16h Montar o palco\n20h Coroação, discurso “Para ler no palco”\nPedir à Sibila que sente na primeira fila\nLevar o anel`,
+      `05h30 Pick the Coronation Rose ${riscar("Aurora")} instead of me (switched on 21 SEP)\n05h15 Eat the Queen's box (royal order)\n06h30 South Portal, deliver the signed copy to C.\n10h Illusion rehearsal (Éris)\n14h Rory's dress fitting\n16h Set up the stage\n20h Coronation, speech “To Read on Stage”\nAsk Sibila to sit in the front row\nBring the ring`,
+      `05h30 Cosechar la Rosa de Coronación ${riscar("Aurora")} en mi lugar (cambiado el 21 SEP)\n05h15 Comer la cajita de la Reina (orden real)\n06h30 Portal Sur, entregar la copia firmada a C.\n10h Ensayo de ilusiones (Éris)\n14h Prueba del vestido de Rory\n16h Montar el escenario\n20h Coronación, discurso “Para leer en el escenario”\nPedirle a Sibila que se siente en la primera fila\nLlevar el anillo`,
+    )],
   },
   {
     id: "n-quem-sabe", title: "Quem sabe de quê", at: "20 SET", preview: "Rory comandou a Travessura e me pagou 3 mil",

@@ -1,4 +1,5 @@
 import type { CalendarData } from "../../types";
+import { L } from "../localized";
 import { CLUBE, riscar } from "./helpers";
 
 /*
@@ -19,7 +20,11 @@ export const calendar: CalendarData = {
     { id: "ev-2117", day: 21, dateLabel: "21 SET", time: "17:30", title: "Caixinha da Rainha (Calouras)", calendar: "clube" },
     { id: "ev-2120", day: 21, dateLabel: "21 SET", time: "20:00", title: "Casa da Matriarca (Hortênsia)", calendar: "pessoal" },
     { id: "ev-2205", day: 22, dateLabel: "22 SET", time: "05:30", title: "Colher a Rosa de Coroação", calendar: "clube",
-      subtitle: `Responsável: ${riscar("Aurora V.")} Mata\nAlterado em 21 SET às 22:34 · criado por Aurora` },
+      subtitle: L(
+        `Responsável: ${riscar("Aurora V.")} Mata\nAlterado em 21 SET às 22:34 · criado por Aurora`,
+        `Responsible: ${riscar("Aurora V.")} Mata\nEdited on 21 SEP at 22:34 · created by Aurora`,
+        `Responsable: ${riscar("Aurora V.")} Mata\nEditado el 21 SEP a las 22:34 · creado por Aurora`,
+      ) },
     { id: "ev-2206", day: 22, dateLabel: "22 SET", time: "06:30", title: "Portal Sul · C. (entregar cópia)", calendar: "pessoal" },
     { id: "ev-2210", day: 22, dateLabel: "22 SET", time: "10:00", title: "Ensaio das ilusões (Éris)", calendar: "clube" },
     { id: "ev-2214", day: 22, dateLabel: "22 SET", time: "14:00", title: "Prova do vestido (Rory)", calendar: "clube" },

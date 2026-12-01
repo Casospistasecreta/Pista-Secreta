@@ -349,13 +349,13 @@ export interface CaseData {
 
 export interface CallEntry {
   id: string;
-  at: string;
+  at: LocalizedText;
   kind: "received" | "missed" | "outgoing";
-  name: string;
+  name: LocalizedText;
   personId?: string;
   duration?: string;
   count?: number;
-  note?: string;
+  note?: LocalizedText;
   avatarSrc?: string;
 }
 
@@ -380,8 +380,8 @@ export interface CallsData {
 export interface PixiePost {
   id: string;
   author: string;
-  text: string;
-  at: string;
+  text: LocalizedText;
+  at: LocalizedText;
   likes?: number;
   comments: SocialComment[];
   media?: MediaRef;
@@ -402,20 +402,20 @@ export interface PixieData {
 export interface CalendarEvent {
   id: string;
   day?: number;
-  dateLabel: string;
+  dateLabel: LocalizedText;
   time?: string;
-  title: string;
-  subtitle?: string;
+  title: LocalizedText;
+  subtitle?: LocalizedText;
   calendar: string;
   yearly?: boolean;
 }
 
 export interface CalendarData {
-  month: { label: string; startWeekday: number; days: number };
+  month: { label: LocalizedText; startWeekday: number; days: number };
   todayDay: number;
   featuredDay?: number;
-  featuredLabel?: string;
-  calendars: { id: string; name: string; color: string }[];
+  featuredLabel?: LocalizedText;
+  calendars: { id: string; name: LocalizedText; color: string }[];
   events: CalendarEvent[];
 }
 
