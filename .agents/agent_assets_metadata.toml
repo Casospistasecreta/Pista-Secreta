@@ -37,3 +37,17 @@ mtime_ms = 1795509936303
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:b7428c7d-a3bc-4d27-812a-17d1c882ddfd/1955af68-01a5-42ca-991e-8a50c3c38168/6282db76-d823-48fe-bcaa-df513f3336ae"
 storage_version_token = "1795509982981717"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "CLXVvZs1-WxuE5enA5XOQ"
+uri = "file://artifacts/pista-secreta/PISTA_SECRETA_VISUAL_AUDIT.md"
+type = "text"
+title = "PISTA SECRETA — Visual Identity & UI Audit"
+description = "Versão final da auditoria visual em português; paleta, tipografia, componentes, responsividade, acessibilidade, ativos e mapa de rotas. Nenhum código do app foi alterado."
+logical_id = "8be89911-49ed-458b-a8a7-e504d111d7f3"
+content_hash = "sha256:9c9ab2e7b8a23a2f6d3fe08fee0300ede7d000762a221e6a502120cfd7fcbdd9"
+size = 25562
+mtime_ms = 1796147618752
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:b7428c7d-a3bc-4d27-812a-17d1c882ddfd/8be89911-49ed-458b-a8a7-e504d111d7f3/eccc6d2c-7098-4e5c-9a47-ddfd8ca19d80"
+storage_version_token = "1796147634387804"
+content_type = "text/markdown"
