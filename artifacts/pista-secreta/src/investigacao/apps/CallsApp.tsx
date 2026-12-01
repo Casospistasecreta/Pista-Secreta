@@ -65,10 +65,87 @@ function VoicemailRow({ voicemail }: { voicemail: Voicemail }) {
 }
 
 export function CallsApp() {
-  const { caseData, current } = useDevice();
+  const { caseData, current, open } = useDevice();
   const t = useT();
   const calls = caseData.calls;
   const [tab, setTab] = useState<"recents" | "voicemail">(current?.view === "voicemail" ? "voicemail" : "recents");
+  if (Array.isArray(calls)) {
+    const selectedCall = current?.view === "call" ? calls.find((call) => call.id === current.id) : undefined;
+    if (selectedCall) {
+      const kindLabel = t(`calls.${selectedCall.kind}` as "calls.missed" | "calls.outgoing" | "calls.received");
+      const rows: [string, string][] = [
+        [t("calls.dateTime"), selectedCall.at],
+        [t("calls.kind"), `${kindLabel}${selectedCall.count && selectedCall.count > 1 ? ` (${selectedCall.count}x)` : ""}`],
+        [t("calls.duration"), selectedCall.duration ?? t("calls.notCompleted")],
+        ...(selectedCall.note ? [[t("calls.note"), selectedCall.note] as [string, string]] : []),
+      ];
+      return (
+        <AppShell accent={ACCENT} title={t("calls.details")} subtitle={selectedCall.at}>
+          <div className="flex flex-col items-center gap-3 pt-4">
+            <Avatar name={selectedCall.name} seed={selectedCall.name} src={selectedCall.avatarSrc} size={84} ring />
+            <p className="inv-display text-[22px]">{selectedCall.name}</p>
+          </div>
+          <div className="mt-6 rounded-2xl border bg-[var(--inv-surface)]">
+            {rows.map(([label, value], index) => (
+              <div key={label} className={`flex justify-between gap-4 px-4 py-3.5 text-[13px] ${index ? "border-t" : ""}`}>
+                <span className="inv-mono text-[10px] uppercase tracking-[.16em] text-[var(--inv-dim-2)]">{label}</span>
+                <span className="text-right">{value}</span>
+              </div>
+            ))}
+          </div>
+          <div className="pt-5">
+            <EvidenceToggle
+              accent={ACCENT}
+              item={{
+                id: `calls:${selectedCall.id}`,
+                appId: "calls",
+                title: `${kindLabel} · ${selectedCall.name}`,
+                subtitle: `${t("app.calls")} · ${selectedCall.at}`,
+                target: { app: "calls", view: "call", id: selectedCall.id },
+              }}
+            />
+          </div>
+        </AppShell>
+      );
+    }
+    return (
+      <AppShell
+        accent={ACCENT}
+        title={<span className="inv-display text-[22px]">{t("calls.recent")}</span>}
+        subtitle={t("calls.recentCount", { count: calls.length })}
+        padded={false}
+      >
+        <div className="px-2 pb-6">
+          {calls.map((call) => {
+            const missed = call.kind === "missed";
+            const kindLabel = t(`calls.${call.kind}` as "calls.missed" | "calls.outgoing" | "calls.received");
+            return (
+              <button
+                key={call.id}
+                type="button"
+                onClick={() => open({ app: "calls", view: "call", id: call.id })}
+                aria-label={`${t("calls.details")}: ${call.name}`}
+                className="inv-press flex w-full items-center gap-3 border-b border-[var(--inv-line)] px-2 py-3 text-left"
+              >
+                <Avatar name={call.name} seed={call.name} src={call.avatarSrc} size={42} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px]" style={{ color: missed ? "var(--inv-danger)" : undefined }}>
+                    {call.name}{call.count && call.count > 1 ? ` (${call.count})` : ""}
+                  </span>
+                  <span className="flex items-center gap-1.5 text-[12px] text-[var(--inv-dim)]">
+                    {call.kind === "missed" ? <PhoneMissed size={12} /> : call.kind === "outgoing" ? <PhoneOutgoing size={12} /> : <PhoneIncoming size={12} />}
+                    {kindLabel}{call.duration ? ` · ${call.duration}` : ""}
+                  </span>
+                </span>
+                <span className="inv-mono text-[10px] text-[var(--inv-dim-2)]">{call.at}</span>
+                <Phone size={17} style={{ color: ACCENT }} />
+              </button>
+            );
+          })}
+        </div>
+      </AppShell>
+    );
+  }
   if (!calls) return <AppShell accent={ACCENT} title={t("app.calls")}><p className="text-[14px] text-[var(--inv-dim)]">{t("calls.empty")}</p></AppShell>;
   const tabs = [
     { id: "recents" as const, label: t("calls.recent"), Icon: Phone },

@@ -74,6 +74,13 @@ const quizPtBR = {
   "quiz.case.justin.players": "1–3 pessoas",
   "quiz.case.justin.format": "Digital (no celular)",
   "quiz.case.justin.difficulty": "Avançada",
+  "quiz.case.jinxs.name": "Clube das Jinxs",
+  "quiz.case.jinxs.description": "A fada Mata aparece morta e deixa o celular cheio de mensagens, segredos e pistas sobre o Clube das Jinxs.",
+  "quiz.case.jinxs.pitch": "Entre intrigas, alianças e uma fantasia sombria, investigue as últimas horas de Mata e descubra quem a silenciou.",
+  "quiz.case.jinxs.duration": "75–100 min",
+  "quiz.case.jinxs.players": "1–4 pessoas",
+  "quiz.case.jinxs.format": "Digital (no celular)",
+  "quiz.case.jinxs.difficulty": "Avançada",
 
   "quiz.question.mystery.title": "Que tipo de mistério faria você perder a noção do tempo?",
   "quiz.question.mystery.helper": "Qual dessas histórias despertaria sua curiosidade imediatamente?",

@@ -15,6 +15,8 @@ export type AppId =
   | "bank"
   | "notes"
   | "tabulive"
+  | "pixie"
+  | "calendar"
   | "calls"
   | "casefile";
 
@@ -241,7 +243,7 @@ export interface BankData {
   brand: string;
   holder: LocalizedText;
   /** Moeda exibida. Padrão: "BRL" (R$). */
-  currency?: "BRL" | "RUB" | "USD";
+  currency?: "BRL" | "RUB" | "USD" | "PETALAS";
   balance: number;
   days: BankDay[];
 }
@@ -296,6 +298,8 @@ export interface DeviceConfig {
   wallpaperSrc?: string;
   /** Imagem de fundo da tela inicial (opcional). */
   homeWallpaperSrc?: string;
+  /** Estilo visual opcional da tela inicial. Casos sem configuração mantêm o visual clássico. */
+  homeStyle?: "classic" | "ios";
 }
 
 export interface CaseData {
@@ -327,8 +331,16 @@ export interface CaseData {
   locationStyle?: "map" | "chess";
   /** Dados do app TabuLive (xadrez). Só é usado se "tabulive" estiver em `apps`. */
   tabulive?: TabuLiveData;
+  /** Publicações do app O Pixie; só aparece se "pixie" estiver em `apps`. */
+  pixie?: PixieData;
+  /** Eventos do app Agenda; só aparece se "calendar" estiver em `apps`. */
+  calendar?: CalendarData;
   /** Dados do histórico de chamadas e correio de voz. Só é usado quando "calls" estiver em `apps`. */
-  calls?: CallsData;
+  calls?: CallsData | CallEntry[];
+  /** Widgets da tela inicial para casos com `device.homeStyle: "ios"`. */
+  widgets?: WidgetId[];
+  /** Apps exibidos na dock inferior; quando ausente, mantém o padrão atual. */
+  dock?: AppId[];
 }
 
 /* ------------------------------------------------------------------ */
@@ -343,6 +355,8 @@ export interface CallEntry {
   personId?: string;
   duration?: string;
   count?: number;
+  note?: string;
+  avatarSrc?: string;
 }
 
 export interface Voicemail {
@@ -358,6 +372,54 @@ export interface CallsData {
   recents: CallEntry[];
   voicemails: Voicemail[];
 }
+
+/* ------------------------------------------------------------------ */
+/* O Pixie (micropublicações)                                          */
+/* ------------------------------------------------------------------ */
+
+export interface PixiePost {
+  id: string;
+  author: string;
+  text: string;
+  at: string;
+  likes?: number;
+  comments: SocialComment[];
+  media?: MediaRef;
+  official?: boolean;
+  recovered?: boolean;
+  commentsDisabled?: boolean;
+}
+
+export interface PixieData {
+  people: SocialProfile[];
+  posts: PixiePost[];
+}
+
+/* ------------------------------------------------------------------ */
+/* Agenda                                                              */
+/* ------------------------------------------------------------------ */
+
+export interface CalendarEvent {
+  id: string;
+  day?: number;
+  dateLabel: string;
+  time?: string;
+  title: string;
+  subtitle?: string;
+  calendar: string;
+  yearly?: boolean;
+}
+
+export interface CalendarData {
+  month: { label: string; startWeekday: number; days: number };
+  todayDay: number;
+  featuredDay?: number;
+  featuredLabel?: string;
+  calendars: { id: string; name: string; color: string }[];
+  events: CalendarEvent[];
+}
+
+export type WidgetId = "calendar" | "location" | "unread" | "case";
 
 /* ------------------------------------------------------------------ */
 /* TabuLive (app de xadrez com desafios que destravam conteúdo)        */

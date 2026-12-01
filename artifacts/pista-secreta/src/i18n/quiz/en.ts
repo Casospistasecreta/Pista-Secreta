@@ -74,6 +74,13 @@ const quizEn = {
   "quiz.case.justin.players": "1–3 players",
   "quiz.case.justin.format": "Digital (on your phone)",
   "quiz.case.justin.difficulty": "Advanced",
+  "quiz.case.jinxs.name": "The Jinxs Club",
+  "quiz.case.jinxs.description": "Mata, a forest fairy, is found dead, leaving behind a phone full of messages, secrets, and clues about the Jinxs Club.",
+  "quiz.case.jinxs.pitch": "Amid rivalries, shifting alliances, and dark fantasy, investigate Mata’s final hours and discover who silenced her.",
+  "quiz.case.jinxs.duration": "75–100 min",
+  "quiz.case.jinxs.players": "1–4 players",
+  "quiz.case.jinxs.format": "Digital (on your phone)",
+  "quiz.case.jinxs.difficulty": "Advanced",
 
   "quiz.question.mystery.title": "What kind of mystery would make you lose track of time?",
   "quiz.question.mystery.helper": "Which story would grab your attention right away?",

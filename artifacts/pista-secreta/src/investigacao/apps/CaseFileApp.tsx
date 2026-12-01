@@ -22,7 +22,8 @@ export function CaseFileApp() {
   const displayedEvidence = evidence.map((item) => {
     if (item.appId === "calls" && caseData.calls) {
       const id = item.id.slice("calls:".length);
-      const call = caseData.calls.recents.find((entry) => entry.id === id);
+      const recents = Array.isArray(caseData.calls) ? caseData.calls : caseData.calls.recents;
+      const call = recents.find((entry) => entry.id === id);
       if (call) {
         const label = call.kind === "missed"
           ? t("calls.missed")
@@ -33,7 +34,9 @@ export function CaseFileApp() {
           subtitle: `${t("app.calls")} · ${call.at}`,
         };
       }
-      const voicemail = caseData.calls.voicemails.find((entry) => entry.id === id);
+      const voicemail = Array.isArray(caseData.calls)
+        ? undefined
+        : caseData.calls.voicemails.find((entry) => entry.id === id);
       if (voicemail) {
         return {
           ...item,

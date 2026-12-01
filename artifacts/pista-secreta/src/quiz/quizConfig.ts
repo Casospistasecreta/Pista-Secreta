@@ -91,6 +91,18 @@ export const CASES = [
     cardId: "caso-justin-nobaind",
     checkoutUrl: "https://pay.kiwify.com.br/hOaX7ly",
   },
+  {
+    id: "jinxs",
+    nameKey: "quiz.case.jinxs.name",
+    descriptionKey: "quiz.case.jinxs.description",
+    pitchKey: "quiz.case.jinxs.pitch",
+    durationKey: "quiz.case.jinxs.duration",
+    playersKey: "quiz.case.jinxs.players",
+    formatKey: "quiz.case.jinxs.format",
+    difficultyKey: "quiz.case.jinxs.difficulty",
+    cardId: "caso-jinxs",
+    checkoutUrl: "https://pay.kiwify.com.br/ub0dFOL",
+  },
 ] as const satisfies readonly QuizCase[];
 
 export type QuizCaseId = (typeof CASES)[number]["id"];
@@ -116,6 +128,7 @@ const D = "dona-odete";
 const R = "rasputin";
 const P = "peao-envenenado";
 const J = "justin-nobaind";
+const X = "jinxs";
 
 export const QUESTIONS: readonly QuizQuestion[] = [
   {
@@ -125,10 +138,10 @@ export const QUESTIONS: readonly QuizQuestion[] = [
     helperKey: "quiz.question.mystery.helper",
     options: [
       { id: "A", labelKey: "quiz.answer.mystery.A", shortKey: "quiz.short.mystery.A", scores: { [W]: 1, [J]: 0.75, [U]: 0.25 } },
-      { id: "B", labelKey: "quiz.answer.mystery.B", shortKey: "quiz.short.mystery.B", scores: { [U]: 1, [W]: 0.5, [J]: 0.25, [P]: 0.25, [R]: 0.25 } },
+      { id: "B", labelKey: "quiz.answer.mystery.B", shortKey: "quiz.short.mystery.B", scores: { [U]: 1, [W]: 0.5, [J]: 0.25, [P]: 0.25, [R]: 0.25, [X]: 0.75 } },
       { id: "C", labelKey: "quiz.answer.mystery.C", shortKey: "quiz.short.mystery.C", scores: { [D]: 1, [J]: 0.5, [R]: 0.25 } },
       { id: "D", labelKey: "quiz.answer.mystery.D", shortKey: "quiz.short.mystery.D", scores: { [R]: 1 } },
-      { id: "E", labelKey: "quiz.answer.mystery.E", shortKey: "quiz.short.mystery.E", scores: { [P]: 1 } },
+      { id: "E", labelKey: "quiz.answer.mystery.E", shortKey: "quiz.short.mystery.E", scores: { [P]: 1, [X]: 1 } },
       { id: "F", labelKey: "quiz.answer.mystery.F", shortKey: "quiz.short.mystery.F", scores: { [J]: 1, [W]: 0.5 } },
     ],
   },
@@ -142,7 +155,7 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       { id: "B", labelKey: "quiz.answer.atmosphere.B", shortKey: "quiz.short.atmosphere.B", scores: { [U]: 1, [W]: 0.25 } },
       { id: "C", labelKey: "quiz.answer.atmosphere.C", shortKey: "quiz.short.atmosphere.C", scores: { [D]: 1 } },
       { id: "D", labelKey: "quiz.answer.atmosphere.D", shortKey: "quiz.short.atmosphere.D", scores: { [R]: 1 } },
-      { id: "E", labelKey: "quiz.answer.atmosphere.E", shortKey: "quiz.short.atmosphere.E", scores: { [P]: 1 } },
+      { id: "E", labelKey: "quiz.answer.atmosphere.E", shortKey: "quiz.short.atmosphere.E", scores: { [P]: 1, [X]: 1 } },
       { id: "F", labelKey: "quiz.answer.atmosphere.F", shortKey: "quiz.short.atmosphere.F", scores: { [J]: 1, [W]: 0.25 } },
     ],
   },
@@ -153,8 +166,8 @@ export const QUESTIONS: readonly QuizQuestion[] = [
     helperKey: "quiz.question.clues.helper",
     options: [
       { id: "A", labelKey: "quiz.answer.clues.A", shortKey: "quiz.short.clues.A", scores: { [W]: 0.75, [U]: 0.75 } },
-      { id: "B", labelKey: "quiz.answer.clues.B", shortKey: "quiz.short.clues.B", scores: { [D]: 0.75, [R]: 0.75, [P]: 0.75, [J]: 0.75 } },
-      { id: "C", labelKey: "quiz.answer.clues.C", shortKey: "quiz.short.clues.C", scores: { [W]: 0.5, [U]: 0.5, [D]: 0.5, [R]: 0.75, [P]: 0.5, [J]: 0.5 } },
+      { id: "B", labelKey: "quiz.answer.clues.B", shortKey: "quiz.short.clues.B", scores: { [D]: 0.75, [R]: 0.75, [P]: 0.75, [J]: 0.75, [X]: 0.75 } },
+      { id: "C", labelKey: "quiz.answer.clues.C", shortKey: "quiz.short.clues.C", scores: { [W]: 0.5, [U]: 0.5, [D]: 0.5, [R]: 0.75, [P]: 0.5, [J]: 0.5, [X]: 0.5 } },
       { id: "D", labelKey: "quiz.answer.clues.D", shortKey: "quiz.short.clues.D", scores: {} },
     ],
   },
@@ -165,9 +178,9 @@ export const QUESTIONS: readonly QuizQuestion[] = [
     helperKey: "quiz.question.experience.helper",
     options: [
       { id: "A", labelKey: "quiz.answer.experience.A", shortKey: "quiz.short.experience.A", scores: { [W]: 0.75, [U]: 0.75 } },
-      { id: "B", labelKey: "quiz.answer.experience.B", shortKey: "quiz.short.experience.B", scores: { [D]: 0.75, [R]: 0.75, [P]: 0.75, [J]: 0.75 } },
-      { id: "C", labelKey: "quiz.answer.experience.C", shortKey: "quiz.short.experience.C", scores: { [W]: 0.5, [U]: 0.5, [D]: 0.5, [R]: 0.75, [P]: 0.5, [J]: 0.5 } },
-      { id: "D", labelKey: "quiz.answer.experience.D", shortKey: "quiz.short.experience.D", scores: { [U]: 1, [W]: 0.75, [D]: 0.75, [P]: 0.75, [J]: 0.75, [R]: 0.5 } },
+      { id: "B", labelKey: "quiz.answer.experience.B", shortKey: "quiz.short.experience.B", scores: { [D]: 0.75, [R]: 0.75, [P]: 0.75, [J]: 0.75, [X]: 0.75 } },
+      { id: "C", labelKey: "quiz.answer.experience.C", shortKey: "quiz.short.experience.C", scores: { [W]: 0.5, [U]: 0.5, [D]: 0.5, [R]: 0.75, [P]: 0.5, [J]: 0.5, [X]: 0.5 } },
+      { id: "D", labelKey: "quiz.answer.experience.D", shortKey: "quiz.short.experience.D", scores: { [U]: 1, [W]: 0.75, [D]: 0.75, [P]: 0.75, [J]: 0.75, [R]: 0.5, [X]: 1 } },
     ],
   },
   {
@@ -177,10 +190,10 @@ export const QUESTIONS: readonly QuizQuestion[] = [
     helperKey: "quiz.question.motivation.helper",
     options: [
       { id: "A", labelKey: "quiz.answer.motivation.A", shortKey: "quiz.short.motivation.A", scores: { [W]: 0.75, [U]: 0.75, [D]: 0.75 } },
-      { id: "B", labelKey: "quiz.answer.motivation.B", shortKey: "quiz.short.motivation.B", scores: { [U]: 1, [W]: 0.75, [D]: 0.5, [J]: 0.5 } },
+      { id: "B", labelKey: "quiz.answer.motivation.B", shortKey: "quiz.short.motivation.B", scores: { [U]: 1, [W]: 0.75, [D]: 0.5, [J]: 0.5, [X]: 0.75 } },
       { id: "C", labelKey: "quiz.answer.motivation.C", shortKey: "quiz.short.motivation.C", scores: { [R]: 1 } },
       { id: "D", labelKey: "quiz.answer.motivation.D", shortKey: "quiz.short.motivation.D", scores: { [J]: 1, [D]: 0.75 } },
-      { id: "E", labelKey: "quiz.answer.motivation.E", shortKey: "quiz.short.motivation.E", scores: { [P]: 1 } },
+      { id: "E", labelKey: "quiz.answer.motivation.E", shortKey: "quiz.short.motivation.E", scores: { [P]: 1, [X]: 1 } },
       { id: "F", labelKey: "quiz.answer.motivation.F", shortKey: "quiz.short.motivation.F", scores: { [W]: 1, [J]: 1 } },
     ],
   },
@@ -190,9 +203,9 @@ export const QUESTIONS: readonly QuizQuestion[] = [
     titleKey: "quiz.question.difficulty.title",
     helperKey: "quiz.question.difficulty.helper",
     options: [
-      { id: "A", labelKey: "quiz.answer.difficulty.A", shortKey: "quiz.short.difficulty.A", scores: { [P]: 1, [W]: 0.5, [U]: 0.5, [D]: 0.5, [J]: 0.5, [R]: 0.25 } },
-      { id: "B", labelKey: "quiz.answer.difficulty.B", shortKey: "quiz.short.difficulty.B", scores: { [W]: 1, [U]: 1, [D]: 1, [J]: 1, [P]: 0.5, [R]: 0.5 } },
-      { id: "C", labelKey: "quiz.answer.difficulty.C", shortKey: "quiz.short.difficulty.C", scores: { [R]: 1, [W]: 0.5, [U]: 0.5, [D]: 0.5, [J]: 0.5, [P]: 0.25 } },
+      { id: "A", labelKey: "quiz.answer.difficulty.A", shortKey: "quiz.short.difficulty.A", scores: { [P]: 1, [W]: 0.5, [U]: 0.5, [D]: 0.5, [J]: 0.5, [R]: 0.25, [X]: 0.25 } },
+      { id: "B", labelKey: "quiz.answer.difficulty.B", shortKey: "quiz.short.difficulty.B", scores: { [W]: 1, [U]: 1, [D]: 1, [J]: 1, [P]: 0.5, [R]: 0.5, [X]: 0.5 } },
+      { id: "C", labelKey: "quiz.answer.difficulty.C", shortKey: "quiz.short.difficulty.C", scores: { [R]: 1, [W]: 0.5, [U]: 0.5, [D]: 0.5, [J]: 0.5, [P]: 0.25, [X]: 1 } },
     ],
   },
 ];

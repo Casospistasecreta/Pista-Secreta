@@ -12,6 +12,7 @@ import { updatePageMetadata } from "@/i18n/metadata";
 import { trackEvent, wasInvestigationCompleted } from "@/lib/analytics";
 import { isFinalAnswerSolved } from "./state/useFinalAnswer";
 import "./investigacao.css";
+import "./investigacao-ios.css";
 
 function DeviceContent() {
   const { deviceUnlocked, current, stack, back } = useDevice();

@@ -74,6 +74,13 @@ const quizEs = {
   "quiz.case.justin.players": "1–3 jugadores",
   "quiz.case.justin.format": "Digital (en el celular)",
   "quiz.case.justin.difficulty": "Avanzada",
+  "quiz.case.jinxs.name": "El Club de las Jinxs",
+  "quiz.case.jinxs.description": "Mata, un hada del bosque, aparece muerta y deja un celular lleno de mensajes, secretos y pistas sobre el Club de las Jinxs.",
+  "quiz.case.jinxs.pitch": "Entre rivalidades, alianzas cambiantes y fantasía oscura, investiga las últimas horas de Mata y descubre quién la silenció.",
+  "quiz.case.jinxs.duration": "75–100 min",
+  "quiz.case.jinxs.players": "1–4 jugadores",
+  "quiz.case.jinxs.format": "Digital (en el celular)",
+  "quiz.case.jinxs.difficulty": "Avanzada",
 
   "quiz.question.mystery.title": "¿Qué tipo de misterio te haría perder la noción del tiempo?",
   "quiz.question.mystery.helper": "¿Cuál de estas historias despertaría tu curiosidad de inmediato?",

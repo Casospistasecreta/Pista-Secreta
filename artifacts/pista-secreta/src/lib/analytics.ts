@@ -300,7 +300,8 @@ export type CaseName =
   | "dona_odete"
   | "rasputin"
   | "peao_envenenado"
-  | "justin_nobaind";
+  | "justin_nobaind"
+  | "jinxs";
 
 export interface CaseEventParams {
   case_name: CaseName;
