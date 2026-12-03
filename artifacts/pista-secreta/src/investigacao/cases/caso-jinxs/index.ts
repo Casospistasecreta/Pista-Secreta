@@ -17,7 +17,7 @@ import { finalAnswer } from "./final-answer";
  * CASO 007 — Clube das Jinxs (Vila Jinxs, atrás do Véu). Celular de Mata (Matilde Verdelhan).
  * Conteúdo 100% isolado nesta pasta; imagens em `public/investigacao/caso-jinxs/`. Rota: /investigacao/caso-jinxs
  *
- * Valores que o roteiro não traz (fáceis de trocar): senha do aparelho "0922" (22/09), operadora, bateria, hora congelada.
+ * A tela inicial abre por deslize, sem senha; operadora, bateria e hora congelada são dados de ambientação.
  * O celular está congelado em 23 SET 19:24, depois da última mensagem recebida (Margarida, 19h00).
  */
 const casoJinxsSource: CaseData = {
@@ -27,7 +27,6 @@ const casoJinxsSource: CaseData = {
   subtitle: `${VILA} · Clube das Jinxs`,
   victim: { name: "Mata", age: 28, city: VILA, avatarSeed: "mata", avatarSrc: asset("avatar-mata.webp") },
   device: {
-    passcode: "0922",
     carrier: "FIO-DE-SEDA",
     batteryPercent: 4,
     dateLabel: "domingo, 23 de setembro",
@@ -35,6 +34,7 @@ const casoJinxsSource: CaseData = {
     wallpaperSrc: asset("wallpaper.webp"),
     homeWallpaperSrc: asset("home-wallpaper.webp"),
     homeStyle: "ios",
+    messagesBackgroundSrc: asset("messages-background.webp"),
   },
   apps: ["messages", "social", "pixie", "matches", "gallery", "location", "bank", "notes", "calendar", "calls", "casefile"],
   dock: ["calls", "messages", "gallery", "casefile"],

@@ -5,8 +5,9 @@ import { AppShell } from "../components/AppShell";
 import { Avatar } from "../components/Media";
 import { EvidenceToggle } from "../components/EvidenceToggle";
 import type { CallEntry, Voicemail } from "../types";
-import { useT } from "@/i18n/LanguageProvider";
+import { useLanguage, useT } from "@/i18n/LanguageProvider";
 import type { ResolvedLocalized } from "@/i18n/types";
+import { formatDuration } from "../components/formatDuration";
 
 const ACCENT = "#9be7a6";
 
@@ -20,9 +21,11 @@ function usePerson(personId?: string, name = "") {
 function CallRow({ call }: { call: ResolvedLocalized<CallEntry> }) {
   const { seed, src } = usePerson(call.personId, call.name);
   const t = useT();
+  const { lang } = useLanguage();
   const Icon = call.kind === "missed" ? PhoneMissed : call.kind === "outgoing" ? PhoneOutgoing : PhoneIncoming;
   const color = call.kind === "missed" ? "var(--inv-danger)" : ACCENT;
   const label = t(`calls.${call.kind}` as "calls.missed" | "calls.outgoing" | "calls.received");
+  const ringing = call.kind === "missed" || (call.kind === "outgoing" && Boolean(call.note));
   const title = `${call.name}${call.count && call.count > 1 ? ` (${call.count})` : ""}`;
   return (
     <li className="border-b border-[var(--inv-line)] py-3">
@@ -30,7 +33,7 @@ function CallRow({ call }: { call: ResolvedLocalized<CallEntry> }) {
         <Avatar name={call.name} seed={seed} src={src} size={42} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px]" style={{ color: call.kind === "missed" ? "var(--inv-danger)" : undefined }}>{title}</p>
-          <p className="inv-mono flex items-center gap-1.5 text-[10px] uppercase tracking-[.1em] text-[var(--inv-dim)]"><Icon size={11} style={{ color }} />{label}{call.duration ? ` · ${call.duration}` : ""}</p>
+          <p className="inv-mono flex items-center gap-1.5 text-[10px] uppercase tracking-[.1em] text-[var(--inv-dim)]"><Icon size={11} style={{ color }} />{label}{call.duration ? ` · ${ringing ? t("calls.rangFor", { duration: formatDuration(call.duration, lang) }) : formatDuration(call.duration, lang)}` : ""}</p>
         </div>
         <span className="inv-mono shrink-0 text-right text-[10px] text-[var(--inv-dim-2)]">{call.at}</span>
       </div>
@@ -68,16 +71,18 @@ function VoicemailRow({ voicemail }: { voicemail: Voicemail }) {
 export function CallsApp() {
   const { caseData, current, open } = useDevice();
   const t = useT();
+  const { lang } = useLanguage();
   const calls = caseData.calls;
   const [tab, setTab] = useState<"recents" | "voicemail">(current?.view === "voicemail" ? "voicemail" : "recents");
   if (Array.isArray(calls)) {
     const selectedCall = current?.view === "call" ? calls.find((call) => call.id === current.id) : undefined;
     if (selectedCall) {
       const kindLabel = t(`calls.${selectedCall.kind}` as "calls.missed" | "calls.outgoing" | "calls.received");
+      const ringing = selectedCall.kind === "missed" || (selectedCall.kind === "outgoing" && Boolean(selectedCall.note));
       const rows: [string, string][] = [
         [t("calls.dateTime"), selectedCall.at],
         [t("calls.kind"), `${kindLabel}${selectedCall.count && selectedCall.count > 1 ? ` (${selectedCall.count}x)` : ""}`],
-        [t("calls.duration"), selectedCall.duration ?? t("calls.notCompleted")],
+        [t(ringing ? "calls.ringTime" : "calls.duration"), selectedCall.duration ? formatDuration(selectedCall.duration, lang) : t("calls.notCompleted")],
         ...(selectedCall.note ? [[t("calls.note"), selectedCall.note] as [string, string]] : []),
       ];
       return (
@@ -119,6 +124,7 @@ export function CallsApp() {
         <div className="px-2 pb-6">
           {calls.map((call) => {
             const missed = call.kind === "missed";
+            const ringing = missed || (call.kind === "outgoing" && Boolean(call.note));
             const kindLabel = t(`calls.${call.kind}` as "calls.missed" | "calls.outgoing" | "calls.received");
             return (
               <button
@@ -135,7 +141,7 @@ export function CallsApp() {
                   </span>
                   <span className="flex items-center gap-1.5 text-[12px] text-[var(--inv-dim)]">
                     {call.kind === "missed" ? <PhoneMissed size={12} /> : call.kind === "outgoing" ? <PhoneOutgoing size={12} /> : <PhoneIncoming size={12} />}
-                    {kindLabel}{call.duration ? ` · ${call.duration}` : ""}
+                    {kindLabel}{call.duration ? ` · ${ringing ? t("calls.rangFor", { duration: formatDuration(call.duration, lang) }) : formatDuration(call.duration, lang)}` : ""}
                   </span>
                 </span>
                 <span className="inv-mono text-[10px] text-[var(--inv-dim-2)]">{call.at}</span>

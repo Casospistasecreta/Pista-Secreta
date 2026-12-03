@@ -1,5 +1,6 @@
 import type { LocalizedText } from "@/i18n/types";
 import { L, calendar } from "../localized";
+import { EXTRA_COPY } from "./translations-extra";
 
 // Portuguese remains the editable source copy; translations are keyed by exact source wording.
 const COPY: Record<string, LocalizedText> = {
@@ -581,18 +582,18 @@ function localizedValue(value: LocalizedText, lang: "en" | "es"): string { retur
 function localizeString(source: string): string | LocalizedText {
   const withoutMonths = source.replace(MONTHS_ONLY, "");
   if (MONTH_TOKEN.test(source) && DATE_PUNCTUATION.test(withoutMonths)) return calendar(source);
-  const exact = SPECIAL[source] ?? COPY[source];
+  const exact = SPECIAL[source] ?? EXTRA_COPY[source] ?? COPY[source];
   if (exact) return exact;
   if (source.startsWith("⚙ ")) {
     const body = source.slice(2);
-    const translated = SPECIAL[body] ?? COPY[body];
+    const translated = SPECIAL[body] ?? EXTRA_COPY[body] ?? COPY[body];
     if (translated) return L(source, "⚙ " + localizedValue(translated, "en"), "⚙ " + localizedValue(translated, "es"));
   }
   const separator = source.indexOf(": ");
   if (separator > 0) {
     const speaker = source.slice(0, separator + 2);
     const body = source.slice(separator + 2);
-    const translated = SPECIAL[body] ?? COPY[body];
+    const translated = SPECIAL[body] ?? EXTRA_COPY[body] ?? COPY[body];
     if (translated) return L(source, speaker + localizedValue(translated, "en"), speaker + localizedValue(translated, "es"));
   }
   if (MONTH_TOKEN.test(source) || source.includes("há 9 anos") || source.includes("entregue, não lida")) {

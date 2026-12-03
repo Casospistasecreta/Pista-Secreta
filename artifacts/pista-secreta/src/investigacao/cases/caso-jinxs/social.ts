@@ -1,4 +1,5 @@
 import type { SocialComment, SocialData, SocialPost, SocialProfile } from "../../types";
+import type { LocalizedText } from "@/i18n/types";
 import { asset, photo } from "./helpers";
 
 /*
@@ -144,7 +145,7 @@ const novos: SocialPost[] = [
 posts.push(...novos);
 /** Ordena do mais recente para o mais antigo (mantém a ordem relativa dos posts originais). */
 const MESES: Record<string, number> = { JAN: 1, FEV: 2, MAR: 3, ABR: 4, MAI: 5, JUN: 6, JUL: 7, AGO: 8, SET: 9, OUT: 10, NOV: 11, DEZ: 12 };
-const chave = (at: string) => { const d = at.match(/(\d{2}) ([A-Z]{3})/); const h = at.match(/(\d{2}):(\d{2})/); const ano = 2026 - (/ano passado/.test(at) ? 1 : 0); return ((ano * 13 + (d ? MESES[d[2]] ?? 0 : 0)) * 32 + (d ? Number(d[1]) : 0)) * 1440 + (h ? Number(h[1]) * 60 + Number(h[2]) : 0); };
+const chave = (value: LocalizedText) => { const at = typeof value === "string" ? value : value["pt-BR"]; const d = at.match(/(\d{2}) ([A-Z]{3})/); const h = at.match(/(\d{2}):(\d{2})/); const ano = 2026 - (/ano passado/.test(at) ? 1 : 0); return ((ano * 13 + (d ? MESES[d[2]] ?? 0 : 0)) * 32 + (d ? Number(d[1]) : 0)) * 1440 + (h ? Number(h[1]) * 60 + Number(h[2]) : 0); };
 posts.sort((a, b) => chave(b.at) - chave(a.at));
 
 const prof = (handle: string, displayName: string, bio: string, avatar: string | undefined, followers: number, following = 120, postsN = 30): SocialProfile => ({

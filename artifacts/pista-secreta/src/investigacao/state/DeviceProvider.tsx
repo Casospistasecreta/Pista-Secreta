@@ -140,7 +140,8 @@ export function DeviceProvider({
   );
   const unlockDevice = useCallback(
     (code: string) => {
-      if (code === localizedCaseData.device.passcode) {
+      const passcode = localizedCaseData.device.passcode;
+      if (!passcode || code === passcode) {
         setDeviceUnlocked(true);
         let alreadyStarted = false;
         try {

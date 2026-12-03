@@ -51,6 +51,15 @@ export const grupo = (id: string, at: string, who: string, text: string): Messag
 /** Linha de sistema do grupo (renomeações de Aurora). */
 export const sistema = (id: string, at: string, text: string): Message => them(id, at, `⚙ ${text}`);
 
+/** Figurinha sem balão. Um nome opcional identifica quem a enviou no grupo. */
+export const figurinha = (id: string, from: "them" | "victim", at: string, n: number, alt: string, who?: string): Message => ({
+  id,
+  from,
+  at,
+  text: who ? `${who}:` : undefined,
+  sticker: { src: asset(`mensagens/fig-00${n}.webp`), alt },
+});
+
 /**
  * Sufixo de recibo de leitura para mensagens enviadas por Mata (o app não mostra "visto").
  * Aparece junto ao horário, ex.: "21 SET · 22:42 · entregue, não lida".

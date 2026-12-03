@@ -1,4 +1,5 @@
 import type { Conversation, Message } from "../../types";
+import type { LocalizedText } from "@/i18n/types";
 import { CLUBE, NAO_LIDA, asset, grupo, mata, sistema, them } from "./helpers";
 import { extras, novasConversas } from "./messages-extra";
 
@@ -406,7 +407,8 @@ const guarda: Conversation = {
 /* ---- Mescla do pacote cotidiano (messages-extra.ts) ---- */
 const MESES: Record<string, number> = { JAN: 1, FEV: 2, MAR: 3, ABR: 4, MAI: 5, JUN: 6, JUL: 7, AGO: 8, SET: 9, OUT: 10, NOV: 11, DEZ: 12 };
 /** Chave cronológica de um `at` ("22 SET · 06:09 · ...", "08 NOV (há 2 anos) · 07:00"). */
-function chave(at: string): number {
+function chave(value: LocalizedText): number {
+  const at = typeof value === "string" ? value : value["pt-BR"];
   const d = at.match(/(\d{2}) ([A-Z]{3})/);
   const h = at.match(/(\d{2}):(\d{2})/);
   let ano = 2026;

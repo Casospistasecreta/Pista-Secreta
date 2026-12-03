@@ -86,6 +86,8 @@ export interface Message {
   text?: LocalizedText;
   media?: MediaRef;
   audio?: AudioRef;
+  /** Figurinha exibida como imagem solta na conversa. */
+  sticker?: { src: string; alt: LocalizedText };
   link?: { label: LocalizedText; url: string };
   /** Renderiza como "mensagem apagada". */
   deleted?: boolean;
@@ -286,8 +288,8 @@ export interface Victim {
 }
 
 export interface DeviceConfig {
-  /** Senha da tela de bloqueio (4 dígitos). */
-  passcode: string;
+  /** Senha da tela de bloqueio (4 dígitos). Quando ausente, a tela abre por gesto. */
+  passcode?: string;
   carrier: LocalizedText;
   batteryPercent: number;
   /** Data exibida na tela de bloqueio. */
@@ -298,6 +300,8 @@ export interface DeviceConfig {
   wallpaperSrc?: string;
   /** Imagem de fundo da tela inicial (opcional). */
   homeWallpaperSrc?: string;
+  /** Imagem de fundo das conversas (opcional; mantém o campo legado em CaseData como fallback). */
+  messagesBackgroundSrc?: string;
   /** Estilo visual opcional da tela inicial. Casos sem configuração mantêm o visual clássico. */
   homeStyle?: "classic" | "ios";
 }
