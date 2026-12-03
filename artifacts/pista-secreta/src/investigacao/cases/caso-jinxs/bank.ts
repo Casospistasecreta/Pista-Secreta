@@ -11,7 +11,7 @@ const tx = (id: string, time: string, merchant: string, amount: number, method: 
 export const bank: BankData = {
   brand: "NOVA",
   holder: "Matilde Verdelhan",
-  currency: "PETALAS",
+  currency: "PETALAS" as unknown as BankData["currency"],
   balance: 3722,
   days: [
     { id: "b-20set", label: "20 SET", transactions: [

@@ -98,6 +98,55 @@ const posts: SocialPost[] = [
   },
 ];
 
+/*
+ * ATUALIZAÇÃO (itens 4 e 6): mais fotos de PIKLIKE para dar vida ao mundo (menos ligadas ao caso) e comentários inventados.
+ * Quem posta vem do nome do arquivo da imagem. Datas, legendas, curtidas e comentários são invenção de acordo com o mundo.
+ * A foto de perfil de cada autor (feed, comentários e perfil) vem de `people` (mesmas imagens do app Mensagens).
+ */
+const novos: SocialPost[] = [
+  { id: "pk-sibila-campo", author: "@sibila.runas", at: "13 SET · 17:50", place: "Campo de Trigo, fora da Vila", likes: 612, media: [pk("sibila-campo", "sibila-campo", "Sibila lendo num campo dourado")],
+    caption: "Leitura de fim de tarde. O vento vira as páginas por mim. 📖",
+    comments: [c("c1", "@mata.raizes", "Que luz linda 💜", "13 SET · 18:02"), c("c2", "@ninapedralva", "quero esse xale 😍", "13 SET · 18:10"), c("c3", "@hortensia.alencastro", "Bela composição.", "13 SET · 19:00")] },
+  { id: "pk-luna-velas", author: "@luna.sonhos", at: "10 SET · 23:30", place: "Quarto da Luna", likes: 455, media: [pk("luna-velas", "luna-velas", "Luna segurando velas lilás")],
+    caption: "ritual de sono: 5 velas, 1 chá de camomila, 0 sucesso 🕯️",
+    comments: [c("c1", "@ninapedralva", "dorme, Lu!!", "10 SET · 23:34"), c("c2", "@eris.veu", "linda e insone, clássico", "10 SET · 23:40"), c("c3", "@brisa.vento", "me convida pro ritual kkkk", "11 SET · 00:05")] },
+  { id: "pk-eris-bola", author: "@eris.veu", at: "08 SET · 20:15", place: "Consultório de Cristal", likes: 1320, media: [pk("eris-bola", "eris-bola", "Éris diante de velas e uma bola de cristal")],
+    caption: "Consultório aberto 🔮 hoje só leio o óbvio: vai chover, a Rory vai mandar, a Brisa vai se atrasar.",
+    comments: [c("c1", "@brisa.vento", "EU NÃO ME ATRASO (me atraso)", "08 SET · 20:20"), c("c2", "@aurora.chama", "Previsão aprovada. 👑", "08 SET · 20:31"), c("c3", "@luna.sonhos", "prevê meu sono por favor", "08 SET · 20:40")] },
+  { id: "pk-cora-cranio", author: "@cora.cuida", at: "06 SET · 12:40", likes: 150, media: [pk("cora-cranio", "cora-cranio", "Cora segurando um crânio de laboratório com um laço")],
+    caption: "Mestre Caveirinha aprovou meu cabelo 💀🎀 (Amigas Próximas)",
+    comments: [c("c1", "@brisa.vento", "o laço combina mais com ele do que com vc", "06 SET · 12:50"), c("c2", "@mata.raizes", "kkkkk 💜", "06 SET · 13:05"), c("c3", "@eris.veu", "ícone", "06 SET · 13:20")] },
+  { id: "pk-brisa-janela", author: "@brisa.vento", at: "03 SET · 19:05", place: "Cogumelo Torto", likes: 1010, media: [pk("brisa-janela", "brisa-janela", "Janela com plantas, luzinhas e fumaça colorida")],
+    caption: "Meu cantinho favorito do bar da Vila 🌈🍄 (o Orfeu deixa eu fumar de leve na janela, mas só de leve)",
+    comments: [c("c1", "@orfeu.cogumelo", "Só de leve mesmo, Brisa. 😅", "03 SET · 19:10"), c("c2", "@luna.sonhos", "que lindo, quero uma janela dessas", "03 SET · 19:30"), c("c3", "@dante.orlandini", "Vou fiscalizar. 😉", "03 SET · 20:02")] },
+  { id: "pk-brisa-cachoeira", author: "@brisa.vento", at: "02 AGO · 15:20", place: "Cachoeira do Rio Serenata", likes: 1480, media: [pk("brisa-cachoeira", "brisa-cachoeira", "Brisa na beira de uma cachoeira")],
+    caption: "Folga é folga. 🌊 #Serenata",
+    comments: [c("c1", "@lyra.serenata", "o rio ama você, Brisa 🌊", "02 AGO · 15:30"), c("c2", "@aurora.chama", "Folga de quem?", "02 AGO · 16:10"), c("c3", "@brisa.vento", "de mim mesma, Rory 😘", "02 AGO · 16:12")] },
+  { id: "pk-luna-esfera", author: "@luna.sonhos", at: "25 AGO · 22:10", likes: 740, media: [pk("luna-esfera", "luna-esfera", "Luna com uma esfera luminosa nas mãos")],
+    caption: "esfera de sonho nova ✨ ainda não aprendi a desligar",
+    comments: [c("c1", "@ninapedralva", "quero uma!", "25 AGO · 22:15"), c("c2", "@sibila.runas", "Cuidado com o que ela mostra.", "25 AGO · 22:30"), c("c3", "@luna.sonhos", "ela só mostra peixe voador 🐟", "25 AGO · 22:32")] },
+  { id: "pk-eris-vela", author: "@eris.veu", at: "20 AGO · 18:30", likes: 905, media: [pk("eris-vela", "eris-vela", "Éris segurando uma vela diante de uma parede rosada")],
+    caption: "luz de vela favorece qualquer rosto (e eu tenho vários) 🕯️",
+    comments: [c("c1", "@brisa.vento", "vários mesmo kkkk", "20 AGO · 18:35"), c("c2", "@mata.raizes", "Linda 💜", "20 AGO · 19:02")] },
+  { id: "pk-brisa-fumaca", author: "@brisa.vento", at: "16 AGO · 21:00", likes: 1120, media: [pk("brisa-fumaca", "brisa-fumaca", "Brisa cercada de fumaça branca")],
+    caption: "vento + fumaça = arte (ou fiz bagunça) 💨",
+    comments: [c("c1", "@eris.veu", "arte, claro", "16 AGO · 21:05"), c("c2", "@dante.orlandini", "Guarda aprova. 🔥", "16 AGO · 21:30"), c("c3", "@aurora.chama", "Limpa depois. 🙂", "16 AGO · 22:00")] },
+  { id: "pk-mata-floresta", author: "@mata.raizes", at: "12 AGO · 07:40", place: "Bosque da Vila", likes: 388, media: [pk("mata-floresta", "mata-floresta", "Mata sentada entre samambaias, vestido verde")],
+    caption: "Bom dia, Bosque. 🌿 O orvalho ainda está nas folhas.",
+    comments: [c("c1", "@sibila.runas", "💚", "12 AGO · 07:55"), c("c2", "@ninapedralva", "madrinha linda 😍", "12 AGO · 08:10"), c("c3", "@tuco.raizes", "chefa fotogênica!", "12 AGO · 08:30"), c("c4", "@vovo.zelia", "Vestido bonito, mas tá magra, filha.", "12 AGO · 09:00")] },
+  { id: "pk-eris-azul", author: "@eris.veu", at: "30 JUL · 22:00", likes: 870, media: [pk("eris-azul", "eris-azul", "Éris com luz azul e asas brilhantes")],
+    caption: "noite azul. ou eu que estou azul. 💙",
+    comments: [c("c1", "@luna.sonhos", "ela é azul sim", "30 JUL · 22:10"), c("c2", "@brisa.vento", "dramática 💅", "30 JUL · 22:18")] },
+  { id: "pk-brisa-nevoa", author: "@brisa.vento", at: "21 JUL · 06:50", place: "Cogumelo Torto", likes: 640, media: [pk("brisa-nevoa", "brisa-nevoa", "Apanhadores de sonhos numa janela com névoa")],
+    caption: "névoa na janela do bar, ressaca na alma 🌫️",
+    comments: [c("c1", "@orfeu.cogumelo", "Você dormiu no balcão de novo?", "21 JUL · 07:10"), c("c2", "@brisa.vento", "mentira, foi no sofá", "21 JUL · 07:12")] },
+];
+posts.push(...novos);
+/** Ordena do mais recente para o mais antigo (mantém a ordem relativa dos posts originais). */
+const MESES: Record<string, number> = { JAN: 1, FEV: 2, MAR: 3, ABR: 4, MAI: 5, JUN: 6, JUL: 7, AGO: 8, SET: 9, OUT: 10, NOV: 11, DEZ: 12 };
+const chave = (at: string) => { const d = at.match(/(\d{2}) ([A-Z]{3})/); const h = at.match(/(\d{2}):(\d{2})/); const ano = 2026 - (/ano passado/.test(at) ? 1 : 0); return ((ano * 13 + (d ? MESES[d[2]] ?? 0 : 0)) * 32 + (d ? Number(d[1]) : 0)) * 1440 + (h ? Number(h[1]) * 60 + Number(h[2]) : 0); };
+posts.sort((a, b) => chave(b.at) - chave(a.at));
+
 const prof = (handle: string, displayName: string, bio: string, avatar: string | undefined, followers: number, following = 120, postsN = 30): SocialProfile => ({
   handle, displayName, bio, avatarSeed: handle, avatarSrc: avatar ? asset(avatar) : undefined, posts: postsN, followers, following,
 });
@@ -118,6 +167,13 @@ export const people: SocialProfile[] = [
   prof("@alvoradainsolita", "Alvorada Insólita", "Podcast de histórias mal contadas.", "matches/0401.webp", 8800, 40),
   prof("@sussurros_da_vila", "Sussurros da Vila", "O que a Vila não conta, o Pixie sussurra.", "mensagens/pixie-icon.webp", 15400, 0),
   prof("@GuardaDoVeu", "Guarda do Véu", "Comunicados oficiais da Guarda do Véu.", "mensagens/0119.webp", 12000, 0),
+  prof("@lyra.serenata", "Lyra", "Ninfa do Rio Serenata. Troco histórias por hidromel.", "matches/0408.webp", 2300, 180),
+  prof("@tuco.raizes", "Tuco", "Ajudante do roseiral 🌱 aprendiz de jardineiro.", undefined, 210, 95),
+  prof("@vovo.zelia", "Vovó Zélia", "Avó da Mata. Chás, bênçãos e broncas.", undefined, 330, 12),
+  prof("@theo.cartografo", "Théo", "Elfo cartógrafo. Mapeio o que não está nos mapas.", "matches/0405.webp", 1500, 60),
+  prof("@dario.lualilas", "Dario", "DJ da Lua Lilás.", "matches/0411.webp", 4100, 300),
+  prof("@fadinha.rosa", "Fadinha Rosa", "Moradora curiosa da Vila 🌸", undefined, 140, 400),
+  prof("@duende.fofoca", "Duende da Fofoca", "Eu só repasso.", undefined, 880, 900),
   prof("@vozdaraiz", "voz da raiz", "Conta anônima.", undefined, 410, 1, 1),
 ];
 
@@ -128,7 +184,7 @@ export const social: SocialData = {
     bio: "Jardineira-chefe da Vila 🌿 Rosas que não ferem.",
     avatarSeed: "mata",
     avatarSrc: asset("avatar-mata.webp"),
-    posts: 2,
+    posts: 3,
     followers: 412,
     following: 63,
   },

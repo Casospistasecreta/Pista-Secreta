@@ -96,4 +96,83 @@ const posts: PixiePost[] = [
   },
 ];
 
+
+/*
+ * ATUALIZAÇÃO (item 7): mais comentários nos posts do Pixie, inventados de acordo com o mundo (moradores, curiosos, o bar, a Guarda).
+ * Só acrescentam: os comentários originais ficam primeiro e nada aqui revela culpada, alvo ou método.
+ */
+const mais: Record<string, SocialComment[]> = {
+  "px-laudo": [
+    c("x1", "@duende.fofoca", "Anselmo nunca erra. Meu Deus.", "23 SET · 18:06"),
+    c("x2", "@vovo.zelia", "Minha menina... que a Raiz a receba.", "23 SET · 18:14"),
+    c("x3", "@tuco.raizes", "a chefa não merecia isso 😭", "23 SET · 18:20"),
+    c("x4", "@fadinha.rosa", "alguém sabe quem entregou a caixinha?", "23 SET · 18:31"),
+    c("x5", "@orfeu.cogumelo", "Hoje o Cogumelo Torto abre mais cedo, pra quem quiser só sentar e ficar junto.", "23 SET · 18:40"),
+  ],
+  "px-cora": [
+    c("x1", "@brisa.vento", "a guarda confirmou mesmo?", "23 SET · 09:10"),
+    c("x2", "@lyra.serenata", "força, Cora 💙", "23 SET · 09:22"),
+    c("x3", "@duende.fofoca", "armário violado, hein... tsc tsc", "23 SET · 09:40"),
+  ],
+  "px-nina-0214": [
+    c("x1", "@sibila.runas", "Também estou acordada. Se quiser companhia.", "23 SET · 02:20"),
+    c("x2", "@vovo.zelia", "Reza, filha. Reza e dorme.", "23 SET · 06:10"),
+    c("x3", "@fadinha.rosa", "🕯️🕯️", "23 SET · 07:02"),
+  ],
+  "px-voz": [
+    c("x1", "@duende.fofoca", "quem é voz da raiz??", "22 SET · 21:48"),
+    c("x2", "@fadinha.rosa", "arrepio total", "22 SET · 21:55"),
+    c("x3", "@corvina.raizes", "Quem sabe fala. Quem não sabe repete.", "22 SET · 22:10"),
+  ],
+  "px-eris": [
+    c("x1", "@brisa.vento", "eu também mexi, relaxa 😭", "22 SET · 12:08"),
+    c("x2", "@duende.fofoca", "AH, então a caixinha ERA assunto.", "22 SET · 12:15"),
+    c("x3", "@eris.veu", "não é o que parece!!", "22 SET · 12:20"),
+  ],
+  "px-mortal": [
+    c("x1", "@theo.cartografo", "Humano de carro no Portal Sul? Isso não é comum.", "22 SET · 12:02"),
+    c("x2", "@fadinha.rosa", "#LeiDoVéu 😰", "22 SET · 12:10"),
+    c("x3", "@duende.fofoca", "foi o primo da Cora? kkkk brincadeira", "22 SET · 12:18"),
+    c("x4", "@lyra.serenata", "que horror, a Vila inteira falando disso", "22 SET · 12:30"),
+  ],
+  "px-sussurros-mata": [
+    c("x1", "@dario.lualilas", "A festa está cancelada, claro. Estou arrasado.", "22 SET · 08:20"),
+    c("x2", "@orfeu.cogumelo", "A Mata sempre trazia flor pro balcão. Vai fazer falta.", "22 SET · 08:35"),
+    c("x3", "@tuco.raizes", "eu só queria acordar e ouvir que era mentira", "22 SET · 08:50"),
+    c("x4", "@duende.fofoca", "calma, ainda não sabemos de nada", "22 SET · 09:00"),
+    c("x5", "@fadinha.rosa", "Descanse em paz, jardineira 🌸", "22 SET · 09:15"),
+  ],
+  "px-nina-pedra": [
+    c("x1", "@aurora.chama", "Você devia estar na cama.", "18 SET · 02:40"),
+    c("x2", "@fadinha.rosa", "essa frase é linda", "18 SET · 07:30"),
+  ],
+  "px-luna": [
+    c("x1", "@mata.raizes", "Gosto de violeta no sonho, mas só no sonho 😅", "17 SET · 07:15"),
+    c("x2", "@duende.fofoca", "luna, teus sonhos são fofoca premium", "17 SET · 08:00"),
+  ],
+  "px-hortensia-comunicado": [
+    c("x1", "@orfeu.cogumelo", "Entendido, Matriarca.", "15 SET · 08:40"),
+    c("x2", "@duende.fofoca", "boatos? que boatos? 👀", "15 SET · 09:00"),
+    c("x3", "@theo.cartografo", "Cartógrafos documentam, não opinam.", "15 SET · 09:12"),
+  ],
+  "px-sibila": [
+    c("x1", "@ninapedralva", "Frase bonita, Sibila.", "02 SET · 09:30"),
+    c("x2", "@hortensia.alencastro", "Reflexão oportuna.", "02 SET · 10:00"),
+    c("x3", "@fadinha.rosa", "alguém entendeu a indireta?", "02 SET · 10:20"),
+  ],
+  "px-aurora-chama": [
+    c("x1", "@sibila.runas", "A Vila inteira está comentando, Aurora.", "01 SET · 21:50"),
+    c("x2", "@luna.sonhos", "que corte? que mentiras?", "01 SET · 22:00"),
+    c("x3", "@duende.fofoca", "tá nervosa a rainha kkkk", "01 SET · 22:20"),
+  ],
+  "px-vazamento": [
+    c("x1", "@dario.lualilas", "Nunca ouvi falar disso. Quem era a Lírio?", "01 SET · 20:30"),
+    c("x2", "@lyra.serenata", "O Rio Serenata ouve tudo e esse nome ele guardou.", "01 SET · 20:45"),
+    c("x3", "@fadinha.rosa", "arrepiada 😨", "01 SET · 21:00"),
+    c("x4", "@duende.fofoca", "ahhh, a Vila tá fervendo hoje 🔥", "01 SET · 21:10"),
+    c("x5", "@theo.cartografo", "Há uma rosa sem nome em muitos mapas antigos do roseiral.", "01 SET · 21:40"),
+  ],
+};
+for (const post of posts) post.comments = [...post.comments, ...(mais[post.id] ?? [])];
+
 export const pixie: PixieData = { people, posts };

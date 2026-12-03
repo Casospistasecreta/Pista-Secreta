@@ -1,5 +1,6 @@
 import type { Conversation, Message } from "../../types";
 import { CLUBE, NAO_LIDA, asset, grupo, mata, sistema, them } from "./helpers";
+import { extras, novasConversas } from "./messages-extra";
 
 /*
  * MENSAGENS (roteiro 6.1) + Guarda-Volumes (0119, contato automático).
@@ -402,7 +403,33 @@ const guarda: Conversation = {
   ],
 };
 
-export const messages: Conversation[] = [
+/* ---- Mescla do pacote cotidiano (messages-extra.ts) ---- */
+const MESES: Record<string, number> = { JAN: 1, FEV: 2, MAR: 3, ABR: 4, MAI: 5, JUN: 6, JUL: 7, AGO: 8, SET: 9, OUT: 10, NOV: 11, DEZ: 12 };
+/** Chave cronológica de um `at` ("22 SET · 06:09 · ...", "08 NOV (há 2 anos) · 07:00"). */
+function chave(at: string): number {
+  const d = at.match(/(\d{2}) ([A-Z]{3})/);
+  const h = at.match(/(\d{2}):(\d{2})/);
+  let ano = 2026;
+  const anos = at.match(/há (\d+) anos?/);
+  if (anos) ano -= Number(anos[1]); else if (/ano passado/.test(at)) ano -= 1;
+  const mes = d ? MESES[d[2]] ?? 0 : 0;
+  return ((ano * 13 + mes) * 32 + (d ? Number(d[1]) : 0)) * 1440 + (h ? Number(h[1]) * 60 + Number(h[2]) : 0);
+}
+/** Intercala as extras entre as mensagens originais pela data/hora, SEM reordenar as originais. */
+function mesclar(base: Message[], extra: Message[] = []): Message[] {
+  const ex = [...extra].sort((a, b) => chave(a.at) - chave(b.at));
+  const out: Message[] = [];
+  let i = 0;
+  for (const m of base) {
+    while (i < ex.length && chave(ex[i].at) < chave(m.at)) out.push(ex[i++]);
+    out.push(m);
+  }
+  return out.concat(ex.slice(i));
+}
+
+const principais: Conversation[] = [
   clube, rory, sibila, nina, cora, brisa, eris, luna, hortensia, dante, orfeu, corvina,
-  numeroA, numeroB, lirio, seis, margarida, guarda,
-];
+  numeroA, numeroB, lirio, seis, margarida,
+].map((c) => ({ ...c, messages: mesclar(c.messages, extras[c.id]) }));
+
+export const messages: Conversation[] = [...principais, ...novasConversas, guarda];
