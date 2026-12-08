@@ -36,7 +36,7 @@ const rows: Array<[string, string, string]> = [
   ["Dani, você tá me assustando.", "Dani, you're scaring me.", "Dani, me estás asustando."],
   ["Te explico depois. Só faz isso. Não conta pra ninguém do reencontro. Ninguém.", "I'll explain later. Just do it. Don't tell anyone about the reunion. No one.", "Te explico después. Solo hazlo. No le cuentes a nadie sobre el reencuentro. A nadie."],
   ["Dani, me responde.", "Dani, answer me.", "Dani, respóndeme."],
-  ["Tavinho — Seis de Copas", "Tavinho — Six of Cups", "Tavinho — Seis de Copas"],
+  ["Tavinho", "Tavinho", "Tavinho"],
   ["Me responde só um OK.", "Just reply with an OK.", "Solo respóndeme con un OK."],
   ["Dani! Reservei a mesa grande pro dia 12. Vem aqui na quinta ver o espaço?", "Dani! I reserved the big table for the 12th. Want to come by on Thursday to see the space?", "¡Dani! Reservé la mesa grande para el día 12. ¿Vienes el jueves a ver el espacio?"],
   ["Vou! Obrigada por segurar o preço, mando o sinal hoje.", "I will! Thanks for holding the price, I'll send the deposit today.", "¡Voy! Gracias por mantener el precio, te mando el depósito hoy."],

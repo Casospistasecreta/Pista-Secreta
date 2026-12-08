@@ -1,7 +1,7 @@
 const quizEn = {
   "quiz.cta.eyebrow": "Investigation desk",
   "quiz.cta.title": "Find your ideal case",
-  "quiz.cta.description": "Six investigations. Six different stories. One may be just right for you. Find your next case.",
+  "quiz.cta.description": "Explore different investigations, each with its own story. Find the one that feels right for you.",
   "quiz.cta.button": "Find my case",
   "quiz.dialog.title": "Find your ideal case",
   "quiz.dialog.description": "Answer a few questions to find the investigation that best fits you.",
@@ -81,6 +81,13 @@ const quizEn = {
   "quiz.case.jinxs.players": "1–4 players",
   "quiz.case.jinxs.format": "Digital (on your phone)",
   "quiz.case.jinxs.difficulty": "Advanced",
+  "quiz.case.seis.name": "Six of Cups",
+  "quiz.case.seis.description": "In 2006, six friends left a bar. One never made it home. In 2026, Daniele’s phone still holds clues from their last round.",
+  "quiz.case.seis.pitch": "You seem drawn to disappearances surrounded by theories and investigations that reward connecting clues. In Six of Cups, Daniele’s phone brings together messages, profiles, and records that help reconstruct a group of friends’ past—and uncover what happened to her.",
+  "quiz.case.seis.duration": "70–100 min",
+  "quiz.case.seis.players": "1–3 players",
+  "quiz.case.seis.format": "Digital (on your phone)",
+  "quiz.case.seis.difficulty": "Advanced",
 
   "quiz.question.mystery.title": "What kind of mystery would make you lose track of time?",
   "quiz.question.mystery.helper": "Which story would grab your attention right away?",

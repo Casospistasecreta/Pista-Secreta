@@ -12,4 +12,5 @@ export const QUIZ_CASE_IMAGES: Record<string, string> = {
   "peao-envenenado": `${baseUrl}investigacao/caso-peao-envenenado/card.webp`,
   "justin-nobaind": `${baseUrl}investigacao/caso-justin-nobaind/card.webp`,
   jinxs: `${baseUrl}investigacao/caso-jinxs/card.webp`,
+  "seis-de-copas": `${baseUrl}investigacao/caso-seis-de-copas/card.webp`,
 };

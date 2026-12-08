@@ -1,7 +1,7 @@
 const quizEs = {
   "quiz.cta.eyebrow": "Centro de investigación",
   "quiz.cta.title": "Encuentra tu caso ideal",
-  "quiz.cta.description": "Seis investigaciones. Seis historias distintas. Una puede ser perfecta para ti. Descubre cuál será tu próximo caso.",
+  "quiz.cta.description": "Explora distintas investigaciones, cada una con su propia historia. Descubre cuál va contigo.",
   "quiz.cta.button": "Encontrar mi caso",
   "quiz.dialog.title": "Encuentra tu caso ideal",
   "quiz.dialog.description": "Responde algunas preguntas para descubrir qué investigación va mejor contigo.",
@@ -81,6 +81,13 @@ const quizEs = {
   "quiz.case.jinxs.players": "1–4 jugadores",
   "quiz.case.jinxs.format": "Digital (en el celular)",
   "quiz.case.jinxs.difficulty": "Avanzada",
+  "quiz.case.seis.name": "Seis de Copas",
+  "quiz.case.seis.description": "En 2006, seis amigos salieron de un bar. Una persona no volvió a casa. En 2026, el celular de Daniele aún guarda pistas de aquella última ronda.",
+  "quiz.case.seis.pitch": "Te atraen las desapariciones rodeadas de teorías y las investigaciones que exigen conectar pistas. En Seis de Copas, el celular de Daniele reúne mensajes, perfiles y registros que ayudan a reconstruir el pasado de un grupo de amigos y descubrir qué pasó con ella.",
+  "quiz.case.seis.duration": "70–100 min",
+  "quiz.case.seis.players": "1–3 jugadores",
+  "quiz.case.seis.format": "Digital (en el celular)",
+  "quiz.case.seis.difficulty": "Avanzada",
 
   "quiz.question.mystery.title": "¿Qué tipo de misterio te haría perder la noción del tiempo?",
   "quiz.question.mystery.helper": "¿Cuál de estas historias despertaría tu curiosidad de inmediato?",

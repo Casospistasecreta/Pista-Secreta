@@ -72,7 +72,7 @@ const grupo2006: Conversation = {
 };
 
 const tavinho: Conversation = {
-  id: "c-tavinho", person: { id: "p-tavinho", name: "Tavinho — Seis de Copas", avatarSeed: "tavinho", avatarSrc: asset("mensagens/0102.webp") },
+  id: "c-tavinho", person: { id: "p-tavinho", name: "Tavinho", avatarSeed: "tavinho", avatarSrc: asset("mensagens/0102.webp") },
   preview: "Me responde só um OK.", time: "08 NOV", unread: 4,
   messages: [
     them("t01", "20 OUT 2026 · 15:10", "Dani! Reservei a mesa grande pro dia 12. Vem aqui na quinta ver o espaço?"),
