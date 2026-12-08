@@ -56,6 +56,12 @@ const JINXS_PRICE = 7.9;
 const JINXS_AVAILABLE = JINXS_CHECKOUT_URL !== "" && JINXS_PRICE > 0;
 const JINXS_PRICE_LABEL = `R$ ${JINXS_PRICE.toFixed(2).replace(".", ",")}`;
 const JINXS_CARD_IMAGE = `${import.meta.env.BASE_URL}investigacao/caso-jinxs/card.webp`;
+// Caso 008 — Seis de Copas.
+const SEIS_CHECKOUT_URL: string = "https://pay.kiwify.com.br/yQlrI4P";
+const SEIS_PRICE = 7.9;
+const SEIS_AVAILABLE = SEIS_CHECKOUT_URL !== "" && SEIS_PRICE > 0;
+const SEIS_PRICE_LABEL = `R$ ${SEIS_PRICE.toFixed(2).replace(".", ",")}`;
+const SEIS_CARD_IMAGE = `${import.meta.env.BASE_URL}investigacao/caso-seis-de-copas/card.webp`;
 const InvestigacaoPage = lazy(() => import("@/investigacao/InvestigacaoPage"));
 const PersonalizedPage = lazy(() => import("@/pages/PersonalizedPage"));
 const QuizModal = lazy(() => import("@/quiz/QuizModal").then((module) => ({ default: module.QuizModal })));
@@ -134,6 +140,7 @@ const CASES: Record<CaseName, { name: CaseName; productName: string; value: numb
   peao_envenenado: { name: "peao_envenenado", productName: "Caso Peão Envenenado — Investigação Digital", value: PEAO_PRICE },
   justin_nobaind: { name: "justin_nobaind", productName: "Caso Justin Nobaind — Investigação Digital", value: JUSTIN_PRICE },
   jinxs: { name: "jinxs", productName: "Caso das Jinxs — Investigação Digital", value: JINXS_PRICE },
+  seis_de_copas: { name: "seis_de_copas", productName: "Caso Seis de Copas — Investigação Digital", value: SEIS_PRICE },
 };
 
 function getApiPath(path: string) {
@@ -157,6 +164,7 @@ function LandingPage() {
   const case5CardRef = useRef<HTMLDivElement>(null);
   const case6CardRef = useRef<HTMLDivElement>(null);
   const case7CardRef = useRef<HTMLDivElement>(null);
+  const case8CardRef = useRef<HTMLDivElement>(null);
   const viewedCasesRef = useRef<Set<CaseName>>(new Set());
 
   useEffect(() => {
@@ -190,6 +198,7 @@ function LandingPage() {
       ...(PEAO_AVAILABLE ? [{ el: case5CardRef.current, caseName: "peao_envenenado" as CaseName }] : []),
       ...(JUSTIN_AVAILABLE ? [{ el: case6CardRef.current, caseName: "justin_nobaind" as CaseName }] : []),
       ...(JINXS_AVAILABLE ? [{ el: case7CardRef.current, caseName: "jinxs" as CaseName }] : []),
+      ...(SEIS_AVAILABLE ? [{ el: case8CardRef.current, caseName: "seis_de_copas" as CaseName }] : []),
     ];
 
     const observer = new IntersectionObserver(
@@ -781,6 +790,60 @@ function LandingPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => handlePurchaseClick("jinxs", JINXS_CHECKOUT_URL)}
+                    className="block w-full bg-primary/90 hover:bg-primary text-background rounded p-4 font-serif text-lg font-bold text-center transition-all duration-300 ease-out shadow-[0_0_20px_rgba(255,250,205,0.1)] hover:shadow-[0_0_30px_rgba(255,250,205,0.2)] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >{t("site.startCase")}</a>
+                ) : (
+                  <div className="block w-full border border-primary/20 text-primary/50 rounded p-4 font-serif text-lg font-bold text-center cursor-not-allowed select-none" aria-disabled="true">{t("site.comingSoonShort")}</div>
+                )}
+              </div>
+            </div>
+
+            {/* Card 8 — Seis de Copas (Investigação Digital) */}
+            <div id="caso-seis-de-copas" ref={case8CardRef} className="group relative bg-white/5 border border-primary/15 rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/30 hover:bg-white/[0.07] hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)]">
+              <div className="absolute top-0 left-0 right-0 h-[2px] card-gradient-top opacity-70" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/10 blur-[80px] rounded-full pointer-events-none mix-blend-screen" />
+              <div className="p-6 pb-4">
+                <div className="font-mono text-[10px] tracking-widest text-muted mb-3 flex justify-between items-center gap-3">
+                  <span>{t("site.case008Label")}</span>
+                  <span className="inline-block border border-primary/25 rounded px-2 py-0.5 text-[9px] text-primary/70">{t("site.open")}</span>
+                </div>
+                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-primary/70 mb-3">{t("site.case008ArchiveSeal")}</p>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="font-mono text-[9px] tracking-widest uppercase text-muted/70">{t("site.difficulty")}</span>
+                  <div className="flex gap-0.5">
+                    {[1, 2, 3, 4, 5].map((n) => <span key={n} className={`block w-3 h-1.5 rounded-sm ${n <= 4 ? "bg-secondary/80" : "bg-primary/15 border border-primary/20"}`} />)}
+                  </div>
+                  <span className="font-mono text-[9px] text-muted/70">4/5</span>
+                </div>
+                <h3 className="font-serif text-xl font-bold mb-2">{t("site.caseSeisName")}</h3>
+                <p className="text-sm text-muted mb-4">{t("site.caseSeisDescription")}</p>
+                <img
+                  src={SEIS_CARD_IMAGE}
+                  alt={t("site.case008ImageAlt")}
+                  className="w-full h-40 object-cover object-[50%_88%] rounded border border-primary/10 opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+                />
+              </div>
+              <div className="p-6 pt-4 border-t border-primary/10 flex flex-col flex-1 justify-end">
+                <div className="flex flex-col mb-1">
+                  {SEIS_AVAILABLE ? (
+                    <>
+                      <div className="flex items-center gap-3 flex-wrap">
+                        <span className="font-serif text-4xl font-bold text-red-400 whitespace-nowrap">{SEIS_PRICE_LABEL}</span>
+                      </div>
+                      <span className="text-sm text-muted mt-1">{t("site.perCase")}</span>
+                    </>
+                  ) : <span className="font-mono text-[10px] tracking-widest uppercase text-primary/60">{t("site.comingSoon")}</span>}
+                </div>
+                <p className="font-mono text-xs text-muted tracking-wide mt-3 mb-5">
+                  {t("site.idealFor", { count: "1–3", audience: t("site.audienceDateFriendsFamily") })}<br />
+                  {t("site.averageTime", { duration: t("duration.seis") })} · 16+
+                </p>
+                {SEIS_AVAILABLE ? (
+                  <a
+                    href={SEIS_CHECKOUT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => handlePurchaseClick("seis_de_copas", SEIS_CHECKOUT_URL)}
                     className="block w-full bg-primary/90 hover:bg-primary text-background rounded p-4 font-serif text-lg font-bold text-center transition-all duration-300 ease-out shadow-[0_0_20px_rgba(255,250,205,0.1)] hover:shadow-[0_0_30px_rgba(255,250,205,0.2)] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >{t("site.startCase")}</a>
                 ) : (

@@ -8,7 +8,7 @@ experience with pt-BR, English, and Spanish interfaces.
 
 ## Artifacts
 
-- **Pista Secreta** (`artifacts/pista-secreta`) — React/Vite site with a multilingual landing page, seven digital-case cards, a six-question case-matching quiz, digital investigations at `/investigacao/:slug`, and personalized briefings at `/personalizados`.
+- **Pista Secreta** (`artifacts/pista-secreta`) — React/Vite site with a multilingual landing page, eight digital-case cards, a six-question case-matching quiz, digital investigations at `/investigacao/:slug`, and personalized briefings at `/personalizados`.
 - **API Server** (`artifacts/api-server`) — Express API for analytics and personalized-briefing workflows.
 - **Component Preview Server** (`artifacts/mockup-sandbox`) — isolated design-component previews.
 
