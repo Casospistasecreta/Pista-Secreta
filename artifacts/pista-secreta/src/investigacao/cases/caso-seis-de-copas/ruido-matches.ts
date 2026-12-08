@@ -1,9 +1,9 @@
 import type { MatchProfile, Message } from "../../types";
-import { dani, them } from "./helpers";
+import { dani, photo, them } from "./helpers";
 
 /*
  * RUÍDO DE MUNDO (Matches). Conversas banais acrescentadas a perfis comuns e dois matches novos. Nada de Sixx nem de Hugo (já têm trama).
- * OS DOIS MATCHES NOVOS NÃO TÊM FOTO REAL (usam o gerador do app pela `seed`): se quiser, mande 2–3 fotos de cada e eu troco.
+ * Thiago e Bruna usam as fotos do PATCH V.2 (matches/thiago1-4.webp e bruna1-4.webp).
  */
 export const extraMatchMessages: Record<string, Message[]> = {
   "mt-renato": [
@@ -30,13 +30,12 @@ export const extraMatchMessages: Record<string, Message[]> = {
   ],
 };
 
-/** Foto sem arquivo: o app gera a imagem pela `seed`. */
-const f = (id: string) => ({ id: `mp-${id}`, kind: "photo" as const, seed: id });
+const f = (id: string) => photo(`mp-${id}`, `matches/${id}.webp`);
 export const novosMatches: MatchProfile[] = [
   {
     id: "mt-thiago", name: "Thiago", age: 37, distanceKm: 3, city: "São Paulo",
     bio: "Violonista de bar e professor de história. Tenho opinião sobre pizza.", interests: ["Violão", "História", "Pizza"], matchedAt: "09 JUL 2026",
-    photos: [f("thiago1"), f("thiago2")],
+    photos: [f("thiago1"), f("thiago2"), f("thiago3"), f("thiago4")],
     messages: [
       them("th01", "09 JUL 2026 · 21:02", "Vi que você trabalha com produção. Preciso de alguém que organize meu caos."),
       dani("th02", "09 JUL 2026 · 21:25", "Caos é a minha especialidade. Qual o formato?"),
@@ -50,8 +49,8 @@ export const novosMatches: MatchProfile[] = [
   },
   {
     id: "mt-bruna", name: "Bruna", age: 33, distanceKm: 12, city: "Guarulhos",
-    bio: "Veterinária, corredora e dona de dois gatos que mandam em mim.", interests: ["Gatos", "Corrida", "Documentários"], matchedAt: "21 MAI 2026",
-    photos: [f("bruna1"), f("bruna2")],
+    bio: "Veterinária, corredora, gamer de fim de noite e dona de dois gatos que mandam em mim.", interests: ["Gatos", "Corrida", "Games", "Documentários"], matchedAt: "21 MAI 2026",
+    photos: [f("bruna1"), f("bruna2"), f("bruna3"), f("bruna4")],
     messages: [
       them("bru01", "21 MAI 2026 · 19:05", "Oi! Vi que você gosta de documentário. Qual o último que viu?"),
       dani("bru02", "21 MAI 2026 · 19:30", "Um sobre fotógrafos de rua. Muito bom. E você?"),
