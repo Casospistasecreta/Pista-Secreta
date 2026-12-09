@@ -38,6 +38,12 @@ const upsellVariants = {
   upsell2: { basePath: "/upsell2/", kiwifyId: "rHmD3pb" },
 } as const;
 
+const upsellResources = {
+  "styles.css": "text/css; charset=utf-8",
+  "i18n.js": "text/javascript; charset=utf-8",
+  "script.js": "text/javascript; charset=utf-8",
+} as const;
+
 function renderUpsellPage(variant: keyof typeof upsellVariants): string {
   const template = fs.readFileSync(upsellTemplatePath, "utf8");
   const config = upsellVariants[variant];
@@ -64,6 +70,20 @@ function addUpsellRouteMiddleware(middlewares: import("vite").Connect.Server) {
 
   middlewares.use((req, res, next) => {
     const url = req.url?.split("?")[0] ?? "";
+    const upsell2Resource = url.match(
+      /^\/upsell2\/(styles\.css|i18n\.js|script\.js)$/,
+    )?.[1] as keyof typeof upsellResources | undefined;
+    if (upsell2Resource) {
+      const resourcePath = path.resolve(
+        import.meta.dirname,
+        "public/upsell",
+        upsell2Resource,
+      );
+      res.setHeader("Content-Type", upsellResources[upsell2Resource]);
+      res.end(fs.readFileSync(resourcePath));
+      return;
+    }
+
     const variant = staticRoutes[url];
     if (!variant) {
       next();
@@ -92,6 +112,15 @@ function staticHtmlPlugin(): import("vite").Plugin {
         fileName: "upsell2/index.html",
         source: renderUpsellPage("upsell2"),
       });
+      for (const resourceName of Object.keys(upsellResources)) {
+        this.emitFile({
+          type: "asset",
+          fileName: `upsell2/${resourceName}`,
+          source: fs.readFileSync(
+            path.resolve(import.meta.dirname, "public/upsell", resourceName),
+          ),
+        });
+      }
     },
   };
 }

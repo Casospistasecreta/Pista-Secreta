@@ -97,6 +97,12 @@ const sharedResources = {
   behavior: (html) => getResourceReference(html, "script", "src", "script.js"),
 };
 
+const expectedResources = {
+  styles: { contentType: "text/css", marker: ".section" },
+  translation: { contentType: "javascript", marker: '"pt-BR"' },
+  behavior: { contentType: "javascript", marker: "function initUpsellAnalytics()" },
+};
+
 const builtPages = Object.entries(routes).map(([routeName, route]) => {
   assert.ok(
     fs.existsSync(route.file),
@@ -123,24 +129,31 @@ const builtPages = Object.entries(routes).map(([routeName, route]) => {
       getReference(html),
     ]),
   );
-  return { routeName, resources };
+  return { routeName, route, resources };
 });
 
 assert.deepEqual(
   builtPages[0].resources,
   builtPages[1].resources,
-  "both production routes must reference the same stylesheet, translation, and behavior files",
+  "both production routes must use matching relative resource names",
 );
 
-for (const reference of Object.values(builtPages[0].resources)) {
-  const localPath = path.resolve(
-    outputDir,
-    `.${new URL(reference, "https://example.test").pathname}`,
-  );
-  assert.ok(
-    fs.existsSync(localPath),
-    `shared production asset must exist: ${reference}`,
-  );
+for (const { routeName, route, resources } of builtPages) {
+  for (const [resourceName, reference] of Object.entries(resources)) {
+    const resourcePath = new URL(
+      reference,
+      `https://example.test${route.basePath}`,
+    ).pathname;
+    assert.ok(
+      resourcePath.startsWith(route.basePath),
+      `/${routeName} ${resourceName} must resolve inside ${route.basePath}`,
+    );
+    const localPath = path.resolve(outputDir, `.${resourcePath}`);
+    assert.ok(
+      fs.existsSync(localPath),
+      `/${routeName} production resource must exist: ${resourcePath}`,
+    );
+  }
 }
 
 function findFreePort() {
@@ -242,6 +255,41 @@ async function checkProductionRoutes() {
       console.log(
         `${routePath} -> HTTP ${response.status}; Kiwify ${route.kiwifyId}`,
       );
+
+      const resources = Object.fromEntries(
+        Object.entries(sharedResources).map(([name, getReference]) => [
+          name,
+          getReference(html),
+        ]),
+      );
+      for (const [resourceName, reference] of Object.entries(resources)) {
+        const resourceUrl = new URL(reference, `${origin}${route.basePath}`);
+        const resourceResponse = await fetch(resourceUrl);
+        const body = await resourceResponse.text();
+        const expected = expectedResources[resourceName];
+        assert.equal(
+          resourceResponse.status,
+          200,
+          `${routePath} ${resourceName} must return HTTP 200 at ${resourceUrl.pathname}`,
+        );
+        assert.ok(
+          resourceResponse.headers
+            .get("content-type")
+            ?.includes(expected.contentType),
+          `${routePath} ${resourceName} must return a ${expected.contentType} content type`,
+        );
+        assert.ok(
+          body.includes(expected.marker),
+          `${routePath} ${resourceName} must contain its expected content`,
+        );
+        assert.ok(
+          !body.toLowerCase().includes("<!doctype html>"),
+          `${routePath} ${resourceName} must not return an HTML fallback page`,
+        );
+        console.log(
+          `${resourceUrl.pathname} -> HTTP ${resourceResponse.status}; ${resourceName} content verified`,
+        );
+      }
     }
   } finally {
     await stopServer(preview);
@@ -250,7 +298,7 @@ async function checkProductionRoutes() {
 
 async function main() {
   console.log(
-    "Upsell production build checks passed: route-specific Kiwify IDs and shared assets.",
+    "Upsell production build checks passed: route-specific Kiwify IDs and route-specific offer resources.",
   );
   require("./test-upsell-i18n.cjs");
   await checkProductionRoutes();
