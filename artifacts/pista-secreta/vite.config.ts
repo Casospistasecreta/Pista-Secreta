@@ -54,9 +54,7 @@ function renderUpsellPage(variant: keyof typeof upsellVariants): string {
     .replaceAll("GsjGxdn", config.kiwifyId);
 }
 
-// Serve the shared offer template in development and emit the second
-// Kiwify-specific route in the production build.
-function staticHtmlPlugin(): import("vite").Plugin {
+function addUpsellRouteMiddleware(middlewares: import("vite").Connect.Server) {
   const staticRoutes: Record<string, keyof typeof upsellVariants> = {
     "/upsell/": "upsell",
     "/upsell": "upsell",
@@ -64,19 +62,29 @@ function staticHtmlPlugin(): import("vite").Plugin {
     "/upsell2": "upsell2",
   };
 
+  middlewares.use((req, res, next) => {
+    const url = req.url?.split("?")[0] ?? "";
+    const variant = staticRoutes[url];
+    if (!variant) {
+      next();
+      return;
+    }
+
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.end(renderUpsellPage(variant));
+  });
+}
+
+// Serve both offer variants in development and preview, then emit the
+// Kiwify-specific second route in the production build.
+function staticHtmlPlugin(): import("vite").Plugin {
   return {
     name: "static-html-pages",
     configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const url = req.url?.split("?")[0] ?? "";
-        const variant = staticRoutes[url];
-        if (variant) {
-          res.setHeader("Content-Type", "text/html; charset=utf-8");
-          res.end(renderUpsellPage(variant));
-          return;
-        }
-        next();
-      });
+      addUpsellRouteMiddleware(server.middlewares);
+    },
+    configurePreviewServer(server) {
+      addUpsellRouteMiddleware(server.middlewares);
     },
     generateBundle() {
       this.emitFile({
