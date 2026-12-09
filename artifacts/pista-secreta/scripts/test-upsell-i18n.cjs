@@ -35,6 +35,50 @@ const expectedLabels = {
   },
 };
 
+const expectedOffer = {
+  "pt-BR": {
+    pageTitle: "Pista Secreta — Arquivo Complementar Desbloqueado",
+    metaDescription:
+      "Uma parte deste caso não cabe na tela. Acesse o Kit Investigador Premium.",
+    title: "Kit Investigador Premium",
+    description:
+      "Este arquivo complementar é oferecido uma única vez, logo após a confirmação da compra. Ao sair desta página, ele deixa de aparecer — não por estratégia, mas porque a experiência foi pensada para acontecer neste exato momento da investigação.",
+    priceNote: "ou em até 12x",
+  },
+  en: {
+    pageTitle: "Pista Secreta — Bonus Case File Unlocked",
+    metaDescription:
+      "Part of this case goes beyond the screen. Discover the Premium Investigator Kit.",
+    title: "Premium Investigator Kit",
+    description:
+      "This bonus file is offered once, right after your purchase is confirmed. Once you leave this page, it will no longer appear — not as a sales tactic, but because the experience is designed to happen at this exact moment in the investigation.",
+    priceNote: "or up to 12 installments",
+  },
+  es: {
+    pageTitle: "Pista Secreta — Archivo complementario desbloqueado",
+    metaDescription:
+      "Hay una parte de este caso que va más allá de la pantalla. Descubre el Kit Investigador Premium.",
+    title: "Kit Investigador Premium",
+    description:
+      "Este archivo complementario se ofrece una sola vez, justo después de confirmar la compra. Al salir de esta página, dejará de aparecer; no como estrategia, sino porque la experiencia está pensada para este momento exacto de la investigación.",
+    priceNote: "o hasta en 12 cuotas",
+  },
+};
+
+function elementByClass(html, className) {
+  const pattern = new RegExp(
+    `<([a-z][\\w:-]*)\\b[^>]*\\bclass=["'][^"']*\\b${className}\\b[^"']*["'][^>]*>([\\s\\S]*?)<\\/\\1>`,
+    "i",
+  );
+  const match = html.match(pattern);
+  assert.ok(match, `offer page is missing .${className}`);
+  return { innerHTML: match[2].trim() };
+}
+
+function visibleText(element) {
+  return element.innerHTML.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
+
 function createPageHarness(html, routeName) {
   const controls = new Map();
   const buttonPattern =
@@ -48,6 +92,15 @@ function createPageHarness(html, routeName) {
     });
   }
 
+  const offerElements = new Map(
+    [
+      "offer__title",
+      "offer__text",
+      "offer__price-note",
+      "offer__price-was",
+      "offer__price-now",
+    ].map((className) => [className, elementByClass(html, className)]),
+  );
   const languageSelect = {
     value: "pt-BR",
     attributes: new Map(),
@@ -62,9 +115,13 @@ function createPageHarness(html, routeName) {
   const documentListeners = new Map();
   const documentElement = { lang: "" };
   const description = { content: "" };
+  const contentNodes = new Map(
+    [...offerElements].map(([className, element]) => [`.${className}`, [element]]),
+  );
 
   const document = {
     documentElement,
+    title: "",
     addEventListener(name, listener) {
       documentListeners.set(name, listener);
     },
@@ -85,7 +142,7 @@ function createPageHarness(html, routeName) {
     },
     querySelectorAll(selector) {
       if (selector === ".section[data-pin]") return [];
-      return [];
+      return contentNodes.get(selector) ?? [];
     },
   };
 
@@ -129,6 +186,7 @@ function createPageHarness(html, routeName) {
   }
 
   const unchangedIds = [...controls.keys()];
+  const offerSnapshots = [];
   const onReady = documentListeners.get("DOMContentLoaded");
   assert.equal(
     typeof onReady,
@@ -146,6 +204,51 @@ function createPageHarness(html, routeName) {
       language,
       `/${routeName} must apply ${language}`,
     );
+    const offer = expectedOffer[language];
+    assert.equal(
+      document.title,
+      offer.pageTitle,
+      `/${routeName} ${language} page title must be localized`,
+    );
+    assert.equal(
+      description.content,
+      offer.metaDescription,
+      `/${routeName} ${language} meta description must be localized`,
+    );
+
+    assert.equal(
+      visibleText(offerElements.get("offer__title")),
+      offer.title,
+      `/${routeName} ${language} offer title must be localized`,
+    );
+    assert.equal(
+      visibleText(offerElements.get("offer__text")),
+      offer.description,
+      `/${routeName} ${language} offer description must be localized`,
+    );
+    assert.equal(
+      visibleText(offerElements.get("offer__price-note")),
+      offer.priceNote,
+      `/${routeName} ${language} installment note must be localized`,
+    );
+    assert.equal(
+      visibleText(offerElements.get("offer__price-was")),
+      "R$ 424",
+      `/${routeName} ${language} reference price must remain in Brazilian reais`,
+    );
+    assert.equal(
+      visibleText(offerElements.get("offer__price-now")),
+      "R$ 197",
+      `/${routeName} ${language} offer price must remain in Brazilian reais`,
+    );
+    offerSnapshots.push({
+      language,
+      title: visibleText(offerElements.get("offer__title")),
+      description: visibleText(offerElements.get("offer__text")),
+      referencePrice: visibleText(offerElements.get("offer__price-was")),
+      price: visibleText(offerElements.get("offer__price-now")),
+    });
+
     for (const action of ["accept", "decline"]) {
       const id = expectedIds[action];
       const control = controls.get(id);
@@ -167,16 +270,31 @@ function createPageHarness(html, routeName) {
       `/${routeName} ${language} must not add, remove, or replace Kiwify control IDs`,
     );
   }
+
+  return offerSnapshots;
 }
 
+const routeOfferSnapshots = {};
 for (const [routeName, route] of Object.entries(routes)) {
   assert.ok(
     fs.existsSync(route.file),
     `production page for /${routeName} must exist`,
   );
-  createPageHarness(fs.readFileSync(route.file, "utf8"), routeName);
+  routeOfferSnapshots[routeName] = createPageHarness(
+    fs.readFileSync(route.file, "utf8"),
+    routeName,
+  );
 }
 
+assert.deepEqual(
+  routeOfferSnapshots.upsell,
+  routeOfferSnapshots.upsell2,
+  "both route-specific Kiwify IDs currently render the same product name, description, and price",
+);
+
 console.log(
-  "Upsell i18n checks passed: accept/decline labels reach the correct Kiwify controls on both routes in pt-BR, en, and es.",
+  "Upsell checks passed: localized title, description, metadata, installment copy, and accept/decline labels; R$ prices and route-specific Kiwify IDs are preserved on both routes.",
+);
+console.warn(
+  "Audit note: both Kiwify IDs render the same Premium Investigator Kit offer at R$197 (reference R$424); confirm in Kiwify whether this shared offer is intentional.",
 );
